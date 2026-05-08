@@ -45,6 +45,11 @@ beacon_matrix = np.array([
 A_RSSI_AT_1M = -45.0
 PATHLOSS_N = 2.2
 
+if not (-100 <= A_RSSI_AT_1M <= 0):
+    raise ValueError("A_RSSI_AT_1M should be between -100 and 0 dBm")
+if not (1.0 <= PATHLOSS_N <= 6.0):
+    raise ValueError("PATHLOSS_N should be between 1.0 and 6.0")
+
 # Matches: "F 868.0 MHz RSSI -62" OR "Freq 868.0 MHz RSSI: -62"
 FREQ_RSSI_REGEX = re.compile(r"([0-9]+(?:\.[0-9]+)?)\s*MHz.*?(-?\d+)")
 
